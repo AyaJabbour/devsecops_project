@@ -1,6 +1,6 @@
 import subprocess
 
 def run_command():
-    subprocess.call("echo Hello", shell=True)
+    subprocess.call("echo Hello", ckeck=True)
 
 run_command()
