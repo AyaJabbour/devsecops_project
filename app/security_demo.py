@@ -1,6 +1,5 @@
-import subprocess
-
 def run_command():
-    subprocess.call("echo Hello", sheck=True)
+    print("Hello")
+
 
 run_command()
