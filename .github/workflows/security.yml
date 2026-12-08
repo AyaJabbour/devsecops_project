@@ -42,7 +42,7 @@ jobs:
       # 5- Scan Python source code
       - name: Bandit Security Scan
         run: |
-          bandit -r app/ -ll
+          bandit -r app/ -l
 
       # 6- Scan vulnerable dependencies
       - name: Safety Dependency Scan
