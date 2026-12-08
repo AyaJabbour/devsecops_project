@@ -16,41 +16,41 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Retrieve source code
+      # 1- Retrieve source code
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
-      # 2. Configure Python
+      # 2- Configure Python
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
-      # 3. Install dependencies
+      # 3- Install dependencies
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # 4. Run automated tests
+      # 4- Run automated tests
       - name: Run Pytest
         run: |
           python -m pytest -v
 
-      # 5. Scan Python source code
+      # 5- Scan Python source code
       - name: Bandit Security Scan
         run: |
           bandit -r app/ -ll
 
-      # 6. Scan vulnerable dependencies
+      # 6- Scan vulnerable dependencies
       - name: Safety Dependency Scan
         run: |
           pip install safety
           safety --key "${{ secrets.SAFETY_API_KEY }}" --stage cicd scan
 
-      # 7. Detect exposed secrets
+      # 7- Detect exposed secrets
       - name: Gitleaks Secret Detection
         uses: gitleaks/gitleaks-action@v3
         env:
