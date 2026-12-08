@@ -48,7 +48,7 @@ jobs:
       - name: Safety Dependency Scan
         run: |
           pip install safety
-          safety --key "${{ 833ea84f-3e77-4f93-adb8-b96f987f1294 }}" --stage cicd scan
+          safety --key "${{ secrets.SAFETY_API_KEY }}" --stage cicd scan
 
       # 7. Detect exposed secrets
       - name: Gitleaks Secret Detection
