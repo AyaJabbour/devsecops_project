@@ -1,3 +1,4 @@
+-i https://pkgs.safetycli.com/repository/usmba/project/devsecops_project/pypi/simple/
 pytest
 bandit
 safety
